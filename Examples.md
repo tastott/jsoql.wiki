@@ -34,6 +34,8 @@
 
 ##[Select aggregated sub-query over array property](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20name,%0A%20%20%20%20(SELECT%20COUNT()%20FROM%20pets)%20AS%20numberOfPets%0AFROM%20%0A%20%20%20%20'http:%2F%2F~%2FData%2Fpeople.json'&executeNow=true)
 
+##[Promote column to row value](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20name,%0A%20%20%20%20(SELECT%20PROMOTE%20name%20%2B%20'%20the%20'%20%2B%20species%20FROM%20pets)%20AS%20pets%0AFROM%20%0A%20%20%20%20'http:%2F%2F~%2FData%2Fpeople.json'%0A&executeNow=true)
+
 # Functions
 ##[Datepart()](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20name,%0A%20%20%20%20DATEPART('year',%20dateOfBirth)%20AS%20yearOfBirth,%0A%20%20%20%20DATEPART('month',%20dateOfBirth)%20AS%20monthOfBirth%0AFROM%20%0A%20%20%20%20'http:%2F%2F~%2FData%2Fpeople.json'&executeNow=true)
 
