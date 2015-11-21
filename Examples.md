@@ -34,7 +34,13 @@
 
 ##[Select aggregated sub-query over array property](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20name,%0A%20%20%20%20(SELECT%20COUNT()%20FROM%20pets)%20AS%20numberOfPets%0AFROM%20%0A%20%20%20%20'http:%2F%2F~%2FData%2Fpeople.json'&executeNow=true)
 
+##[Select whole row value](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20Name,%0A%20%20%20%20(SELECT%20MAX($)%20FROM%20LuckyNumbers)%20AS%20HighestLuckyNumber%0AFROM%20%0A%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%7B%22Name%22:%20%22Jim%22,%20%22LuckyNumbers%22:%20%5B7,21%5D%20%7D,%0A%20%20%20%20%20%20%20%20%7B%22Name%22:%20%22Jane%22,%20%22LuckyNumbers%22:%20%5B42,%20666%5D%20%7D%0A%20%20%20%20%5D%0A&executeNow=true)
+
 ##[Promote column to row value](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20name,%0A%20%20%20%20(SELECT%20PROMOTE%20name%20%2B%20'%20the%20'%20%2B%20species%20FROM%20pets)%20AS%20pets%0AFROM%20%0A%20%20%20%20'http:%2F%2F~%2FData%2Fpeople.json'%0A&executeNow=true)
+
+##[Group with items()](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20gender,%0A%20%20%20%20ITEMS()%20AS%20people,%0A%20%20%20%20(SELECT%20name%20FROM%20ITEMS())%20AS%20names%0AFROM%20%0A%20%20%20%20'http:%2F%2F~%2FData%2Fpeople.json'%0AGROUP%20BY%0A%20%20%20%20gender%0A&executeNow=true)
+
+##[Select from inline JSON](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20genders.title%20%2B%20%22%20%22%20%2B%20people.name%20AS%20name%0AFROM%20%0A%20%20%20%20'http:%2F%2F~%2FData%2Fpeople.json'%20AS%20people%0A%20%20%20%20JOIN%20%5B%0A%20%20%20%20%20%20%20%20%7B%20%22gender%22:%20%22male%22,%20%22title%22:%20%22Mr.%22%20%7D,%0A%20%20%20%20%20%20%20%20%7B%20%22gender%22:%20%22female%22,%20%22title%22:%20%22Ms.%22%20%7D%0A%20%20%20%20%5D%20AS%20genders%20ON%20people.gender%20%3D%20genders.gender&executeNow=true)
 
 # Functions
 ##[Datepart()](http://tastott.github.io/jsoql/#/home?queryText=SELECT%0A%20%20%20%20name,%0A%20%20%20%20DATEPART('year',%20dateOfBirth)%20AS%20yearOfBirth,%0A%20%20%20%20DATEPART('month',%20dateOfBirth)%20AS%20monthOfBirth%0AFROM%20%0A%20%20%20%20'http:%2F%2F~%2FData%2Fpeople.json'&executeNow=true)
